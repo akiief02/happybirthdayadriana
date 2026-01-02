@@ -1,0 +1,117 @@
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif; /* Cute font */
+    background: linear-gradient(to bottom, #90D5FF, #b3e0ff); /* Light blue gradient */
+    color: #333;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+nav {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 10px;
+    border-radius: 10px;
+    margin: 20px auto;
+    max-width: 600px;
+}
+
+nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #90D5FF; /* Theme color for links */
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #5ba3d0; /* Darker blue for hover */
+}
+
+.container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    animation: fadeIn 1s ease-in;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #90D5FF; /* Theme color for headings */
+    animation: wiggle 1s infinite alternate;
+}
+
+p {
+    font-size: 1.2em;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+button {
+    background: #90D5FF; /* Theme color for buttons */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1em;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #5ba3d0; /* Darker blue for hover */
+}
+
+/* Gallery styles (from previous update) */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(144, 213, 255, 0.5); /* Subtle blue shadow */
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wiggle {
+    from { transform: rotate(-2deg); }
+    to { transform: rotate(2deg); }
+}
+
+/* Confetti for surprise page */
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #90D5FF; /* Theme color for confetti */
+    animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}

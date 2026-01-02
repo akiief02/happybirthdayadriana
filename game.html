@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Collector Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Game-specific styles */
+        .game-area {
+            position: relative;
+            height: 400px;
+            background: rgba(144, 213, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            cursor: pointer;
+            animation: float 3s linear infinite;
+            user-select: none;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #90D5FF;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        .message {
+            font-size: 1.2em;
+            color: #90D5FF;
+            margin: 10px 0;
+        }
+        @keyframes float {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-10vh); }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About You</a>
+        <a href="memories.html">Memories</a>
+        <a href="wishes.html">Wishes</a>
+        <a href="surprise.html">Surprise</a>
+        <a href="game.html">Play Game</a>
+    </nav>
+    <div class="container">
+        <h1>Heart Collector Game 💖</h1>
+        <p>Click the floating hearts to collect them and fill your love meter! Each click brings a sweet message. 🎉</p>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="message" id="message">Start collecting hearts! 💕</div>
+        <div class="game-area" id="game-area"></div>
+        <button onclick="resetGame()">Reset Game</button>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // Game logic
+        let heartsCollected = 0;
+        const maxHearts = 10;
+        const gameArea = document.getElementById('game-area');
+        const progressFill = document.getElementById('progress-fill');
+        const messageEl = document.getElementById('message');
+        const messages = [
+            "One heart for your smile! 😊",
+            "Another for your kindness! 🌟",
+            "This one's for our adventures! 🏞️",
+            "For your laughter! 😂",
+            "Because you're amazing! ✨",
+            "Halfway to my heart! 💘",
+            "You're my everything! 💑",
+            "Almost there! 🌈",
+            "So close! 🎈",
+            "Full of love! I love you! ❤️"
+        ];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.textContent = '💖';
+            heart.style.left = Math.random() * 90 + '%';
+            heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            heart.addEventListener('click', collectHeart);
+            gameArea.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000); // Remove after 5s if not clicked
+        }
+
+        function collectHeart() {
+            heartsCollected++;
+            this.remove();
+            progressFill.style.width = (heartsCollected / maxHearts) * 100 + '%';
+            messageEl.textContent = messages[heartsCollected - 1] || "You've collected all my love! 💞";
+            if (heartsCollected >= maxHearts) {
+                messageEl.textContent = "Game complete! You're the winner of my heart! 🏆💕";
+                clearInterval(heartSpawner);
+            }
+        }
+
+        function resetGame() {
+            heartsCollected = 0;
+            progressFill.style.width = '0%';
+            messageEl.textContent = "Start collecting hearts! 💕";
+            document.querySelectorAll('.heart').forEach(h => h.remove());
+            startGame();
+        }
+
+        function startGame() {
+            heartSpawner = setInterval(createHeart, 1000); // Spawn a heart every second
+        }
+
+        startGame();
+    </script>
+</body>
+</html>
